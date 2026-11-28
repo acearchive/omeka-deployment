@@ -36,7 +36,7 @@ services:
         max-size: "10m"
         max-file: "3"
   umami-db:
-    image: postgres:18-alpine
+    image: postgres:15-alpine
     environment:
       POSTGRES_DB: umami
       POSTGRES_USER: umami
