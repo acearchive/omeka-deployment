@@ -101,12 +101,16 @@ following environment variables in the `.env` file in the docker template.
 ```sh
 # Use a strong, random secret. (e.g. `openssl rand -hex 32`)
 MYSQL_PASSWORD=
+# Use a strong, random secret. (e.g. `openssl rand -base64 32`)
+OMEKA_SECRET_KEY=
 NGINX_PORT=8080
 OMEKA_TZ=America/New_York
 OMEKA_LOCALE=en_US
 OMEKA_TITLE="Ace Archive"
 SERVER_NAME=omeka.acearchive.lgbt
+UPLOAD_MAX_SIZE=2G
 COMPOSE_FILE=docker-compose.yml:compose.immutable.yml:../compose.acearchive.yml:../compose.umami.yml
+
 # In an actual deployment, always pin to a specific commit.
 ACEARCHIVE_CONNECTOR_IMAGE=ghcr.io/acearchive/omeka-connector:latest
 # Leave the cron spec unset to disable data exports. Times are in UTC.
@@ -119,6 +123,7 @@ ACEARCHIVE_CONNECTOR_DATA_EXPORT_HEALTHCHECK_PING_URL=
 # Leave the cron spec unset to disable heartbeat uptime checks. Times are in UTC.
 ACEARCHIVE_CONNECTOR_HEARTBEAT_CRON_SPEC="*/5 * * * *"
 ACEARCHIVE_CONNECTOR_HEARTBEAT_PING_URL=
+
 # Use a strong, random secret. (e.g. `openssl rand -hex 32`)
 UMAMI_APP_SECRET=
 # Use a strong, random secret. (e.g. `openssl rand -hex 32`)
